@@ -322,5 +322,5 @@ main(int argc, char *argv[])
 
         XvFreeAdaptorInfo(ainfo);
     }
-    return 1;
+    return 0;
 }
