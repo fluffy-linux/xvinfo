@@ -214,8 +214,8 @@ main(int argc, char *argv[])
                             fprintf(stdout, "        size: %li x %li\n",
                                     encodings[n].width, encodings[n].height);
                             fprintf(stdout, "        rate: %f\n",
-                                    (float) encodings[n].rate.numerator /
-                                    (float) encodings[n].rate.denominator);
+                                    (double) encodings[n].rate.numerator /
+                                    (double) encodings[n].rate.denominator);
                         }
                     }
                 }
