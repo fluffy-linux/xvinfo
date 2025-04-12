@@ -37,7 +37,13 @@ main(int argc, char *argv[])
 
     if (argc != 1) {
         for (int i = 1; i < argc; i++) {
-            if (!strcmp(argv[i], "-display")) {
+            const char *arg = argv[i];
+
+            /* accept '--arg' options as aliases to '-arg' form */
+            if (arg[0] == '-' && arg[1] == '-' && arg[2] != '\0')
+                arg++;
+
+            if (!strcmp(arg, "-display")) {
                 if (++i >= argc) {
                     fprintf (stderr, "%s: missing argument to -display\n",
                              progname);
@@ -45,11 +51,11 @@ main(int argc, char *argv[])
                 }
                 disname = argv[i];
             }
-            else if (!strcmp(argv[i], "-help"))
+            else if (!strcmp(arg, "-help"))
                 PrintUsage(EXIT_SUCCESS);
-            else if (!strcmp(argv[i], "-short"))
+            else if (!strcmp(arg, "-short"))
                 shortmode = 1;
-            else if (!strcmp(argv[i], "-version")) {
+            else if (!strcmp(arg, "-version")) {
                 puts(PACKAGE_STRING);
                 exit(EXIT_SUCCESS);
             }
