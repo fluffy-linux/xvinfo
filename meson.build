@@ -25,7 +25,7 @@
 project(
   'xvinfo',
   'c',
-  version: '1.1.5',
+  version: '1.1.6',
   license: 'X11',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
